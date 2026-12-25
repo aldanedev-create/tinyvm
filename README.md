@@ -154,3 +154,14 @@ python -m pytest
 ## License
 
 TinyVM is distributed under the MIT License. See [LICENSE](LICENSE).
+## Debian / Ubuntu package
+
+TinyVM can be built as a native `.deb` package (`python3-tinyvm`):
+
+```bash
+sudo apt install debhelper dh-python pybuild-plugin-pyproject python3-all-dev python3-setuptools python3-pytest
+dpkg-buildpackage -us -uc -b
+sudo apt install ../python3-tinyvm_*_amd64.deb
+```
+
+The build runs both the C unit tests and the Python test suite.

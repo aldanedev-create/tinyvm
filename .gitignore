@@ -76,3 +76,11 @@ docs/_build/
 
 # PyInstaller
 *.spec
+# Debian packaging build artifacts
+debian/.debhelper/
+debian/*.debhelper*
+debian/*.substvars
+debian/python3-tinyvm/
+debian/debhelper-build-stamp
+debian/files
+.pybuild/

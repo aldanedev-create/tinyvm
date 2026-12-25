@@ -1,0 +1,16 @@
+#!/usr/bin/make -f
+
+export PYBUILD_NAME=tinyvm
+export PYBUILD_TEST_ARGS={dir}/tests/test_python_api.py
+
+%:
+	dh $@ --with python3 --buildsystem=pybuild
+
+# Also build and run the standalone C unit tests for the VM core.
+override_dh_auto_test:
+	gcc -std=c11 -Wall -Wextra -Isrc/core tests/test_vm.c \
+		src/core/value.c src/core/stack.c src/core/vm.c \
+		-o debian/tinyvm_c_tests
+	debian/tinyvm_c_tests
+	rm -f debian/tinyvm_c_tests
+	dh_auto_test

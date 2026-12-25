@@ -1,0 +1,31 @@
+Source: tinyvm
+Section: python
+Priority: optional
+Maintainer: Aldane Hutchinson <aldanehutchinson5@gmail.com>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-python,
+ pybuild-plugin-pyproject,
+ python3-all-dev,
+ python3-pytest <!nocheck>,
+ python3-setuptools,
+Standards-Version: 4.6.2
+Homepage: https://github.com/aldanedev-create/tinyvm
+Rules-Requires-Root: no
+Testsuite: autopkgtest-pkg-pybuild
+
+Package: python3-tinyvm
+Architecture: any
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+ ${shlibs:Depends},
+Description: small C-powered stack-based bytecode virtual machine for Python
+ TinyVM is a lightweight virtual machine written in C with a Python
+ interface. It provides a simple stack-based instruction set operating on
+ signed 64-bit integers, a Python assembler with labels and jumps, and a
+ native execution engine.
+ .
+ Execution limits (stack capacity and instruction count) are configurable,
+ and invalid bytecode, stack errors, division by zero, arithmetic overflow
+ and invalid jumps are detected and reported as Python exceptions.

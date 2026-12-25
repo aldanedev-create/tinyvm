@@ -1,0 +1,7 @@
+tinyvm (0.1.0-1) unstable; urgency=medium
+
+  * Initial Debian packaging.
+  * Binary package python3-tinyvm ships the tinyvm Python package and its
+    native _native extension module.
+
+ -- Aldane Hutchinson <aldanehutchinson5@gmail.com>  Fri, 25 Dec 2026 12:00:00 -0500
